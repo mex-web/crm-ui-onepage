@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frappe CRM</title>
+    <style>
+        /* --- Base & Typography --- */
+        :root {
+            --primary-color: #7C3AED;
+            --text-primary: #111827;
+            --text-secondary: #6B7280;
+            --bg-primary: #FFFFFF;
+            --bg-sidebar: #F8F9FB;
+            --border-color: #E5E7EB;
+            --hover-bg: #F3F4F6;
+            --purple-light-bg: #f3f0ff;
+            --status-success: #10B981;
+            --status-warning: #F59E0B;
+            --status-error: #EF4444;
+            --status-new: #9CA3AF;
+            --status-contacted: #3B82F6;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            margin: 0;
+            overflow: hidden;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* --- Main Layout --- */
+        .crm-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: width 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-logo {
+            color: var(--primary-color);
+        }
+
+        .sidebar-logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .sidebar-nav {
+            flex-grow: 1;
+            padding: 8px 0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            margin: 0 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 6px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background-color: var(--hover-bg);
+            color: var(--text-primary);
+        }
+
+        .menu-item.active {
+            background-color: var(--purple-light-bg);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-left-color: var(--primary-color);
+        }
+
+        .menu-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sidebar-footer {
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info .user-name {
+            font-weight: 600;
+        }
+
+        .user-info .user-email {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-wrapper svg {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-secondary);
+        }
+
+        .search-input {
+            padding: 8px 12px 8px 36px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-sidebar);
+            width: 200px;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: -1px;
+            background-color: var(--bg-primary);
+            width: 250px;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-primary);
+            border-color: var(--border-color);
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        /* --- Table View --- */
+        .table-container {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-primary);
+            z-index: 5;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table tbody tr {
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .data-table td {
+            padding: 12px 16px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--hover-bg);
+            color: var(--text-secondary);
+        }
+
+        .data-table td .lead-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .status-new { background-color: var(--status-new); }
+        .status-contacted { background-color: var(--status-contacted); }
+        .status-qualified { background-color: var(--status-success); }
+        .status-nurture { background-color: var(--status-warning); }
+
+        .table-avatar .user-avatar {
+            width: 28px;
+            height: 28px;
+            font-size: 12px;
+            float: right;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            padding: 12px 24px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .pagination-controls span {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 0 8px;
+        }
+
+        /* --- Detail Drawer --- */
+        .detail-drawer {
+            position: fixed;
+            top: 0;
+            right: -500px; /* Start off-screen */
+            width: 480px;
+            max-width: 90%;
+            height: 100vh;
+            background-color: var(--bg-primary);
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            transition: right 0.3s ease-in-out;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .drawer-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .close-drawer-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            color: var(--text-secondary);
+        }
+        .close-drawer-btn:hover { color: var(--text-primary); }
+
+        .drawer-content {
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .drawer-section {
+            margin-bottom: 24px;
+        }
+
+        .drawer-section h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .info-item label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        .info-item p {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .drawer-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            padding: 10px 16px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border-bottom: 2px solid transparent;
+        }
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* --- Login Overlay --- */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            backdrop-filter: blur(4px);
+        }
+
+        .login-container {
+            background-color: var(--bg-primary);
+            padding: 40px;
+            border-radius: 8px;
+            width: 360px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .login-form label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .login-form .btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+        }
+
+        .login-error {
+            color: var(--status-error);
+            margin-top: 12px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="login-overlay" class="login-overlay hidden">
+        <div class="login-container">
+            <h2>Welcome to CRM</h2>
+            <p>Please log in to continue</p>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" value="demo@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" value="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <div id="login-error" class="login-error">Invalid credentials. Please try again.</div>
+            </form>
+        </div>
+    </div>
+
+    <div class="crm-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="sidebar-logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.59L7.41 13 9 11.41l2 2 5-5L17.59 10 11 16.59z"/></svg>
+                </a>
+                <span class="sidebar-title">Frappe</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h12M3.75 3h16.5M3.75 3v.375c0 .621.504 1.125 1.125 1.125h14.25M18 16.5h.375c.621 0 1.125-.504 1.125-1.125V8.25c0-.621-.504-1.125-1.125-1.125H6.375c-.621 0-1.125.504-1.125 1.125v6.375c0 .621.504 1.125 1.125 1.125H6M18 16.5v.375c0 .621-.504 1.125-1.125 1.125H7.125c-.621 0-1.125-.504-1.125-1.125V16.5m10.875 0h-10.5" /></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="menu-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+                    Leads
+                </a>
+                <a href="#" class="menu-item">
+                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    Deals
+                </a>
+                <a href="#" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    Contacts
+                </a>
+                <a href="#" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h6.375M9 12h6.375m-6.375 5.25h6.375M2.25 6h.008v.008H2.25V6zm.75 0h.008v.008H3V6zm.75 0h.008v.008H3.75V6zm.75 0h.008v.008H4.5V6zm.75 0h.008v.008H5.25V6zm.75 0h.008v.008H6V6zm.75 0h.008v.008H6.75V6zm.75 0h.008v.008H7.5V6zm.75 0h.008v.008H8.25V6zm.75 0h.008v.008H9V6zm.75 0h.008v.008H9.75V6zm.75 0h.008v.008H10.5V6zm.75 0h.008v.008H11.25V6zm.75 0h.008v.008H12V6zm.75 0h.008v.008H12.75V6zm.75 0h.008v.008H13.5V6zm.75 0h.008v.008H14.25V6zm.75 0h.008v.008H15V6zm.75 0h.008v.008H15.75V6zm.75 0h.008v.008H16.5V6zm.75 0h.008v.008H17.25V6zm.75 0h.008v.008H18V6zm.75 0h.008v.008H18.75V6zm.75 0h.008v.008H19.5V6zm.75 0h.008v.008H20.25V6zm.75 0h.008v.008H21V6zm.75 0h.008v.008H21.75V6z" /></svg>
+                    Organizations
+                </a>
+                 <a href="#" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg>
+                    Notes
+                </a>
+                 <a href="#" class="menu-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Tasks
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-avatar" id="user-avatar"></div>
+                <div class="user-info">
+                    <div class="user-name" id="user-name"></div>
+                    <div class="user-email" id="user-email-display"></div>
+                </div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="header-title">Leads / List</h1>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+                        <input type="text" class="search-input" placeholder="Search...">
+                    </div>
+                    <button class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.572a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z" /></svg>
+                        Filter
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" /></svg>
+                        Sort
+                    </button>
+                    <button class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                        Create
+                    </button>
+                </div>
+            </header>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Organization</th>
+                            <th>Status</th>
+                            <th>Email</th>
+                            <th>Mobile No</th>
+                            <th>Assigned To</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-table-body">
+                        <!-- Lead rows will be injected here by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <footer class="main-footer">
+                <div class="pagination-controls">
+                    <button class="btn btn-secondary">20</button>
+                    <button class="btn btn-secondary">50</button>
+                    <button class="btn btn-secondary">100</button>
+                </div>
+                <button class="btn btn-secondary">Load More</button>
+            </footer>
+        </main>
+    </div>
+
+    <aside id="detail-drawer" class="detail-drawer">
+        <header class="drawer-header">
+            <h2 id="drawer-title" class="drawer-title">Lead Details</h2>
+            <button id="close-drawer-btn" class="close-drawer-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+        </header>
+        <div class="drawer-content">
+            <div class="drawer-section">
+                <h4>Lead Information</h4>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Name</label>
+                        <p id="drawer-name"></p>
+                    </div>
+                    <div class="info-item">
+                        <label>Organization</label>
+                        <p id="drawer-organization"></p>
+                    </div>
+                    <div class="info-item">
+                        <label>Email</label>
+                        <p id="drawer-email"></p>
+                    </div>
+                    <div class="info-item">
+                        <label>Mobile No</label>
+                        <p id="drawer-mobile"></p>
+                    </div>
+                     <div class="info-item">
+                        <label>Status</label>
+                        <p id="drawer-status"></p>
+                    </div>
+                    <div class="info-item">
+                        <label>Assigned To</label>
+                        <p id="drawer-assigned"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="drawer-section">
+                <div class="drawer-tabs">
+                    <button class="tab-btn active" data-tab="notes">Notes</button>
+                    <button class="tab-btn" data-tab="calls">Calls</button>
+                    <button class="tab-btn" data-tab="reminders">Reminders</button>
+                </div>
+                <div id="tab-notes" class="tab-content active">
+                    <div class="empty-state">No notes added yet.</div>
+                </div>
+                <div id="tab-calls" class="tab-content">
+                     <div class="empty-state">No calls logged.</div>
+                </div>
+                <div id="tab-reminders" class="tab-content">
+                     <div class="empty-state">No reminders set.</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- CONFIG ---
+        const API_BASE_URL = '/api'; // Using a relative path for proxying
+        const USE_DEMO_MODE = true; // Set to true to use dummy data if API fails
+
+        // --- DOM ELEMENTS ---
+        const loginOverlay = document.getElementById('login-overlay');
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+        const leadsTableBody = document.getElementById('leads-table-body');
+        const detailDrawer = document.getElementById('detail-drawer');
+        const closeDrawerBtn = document.getElementById('close-drawer-btn');
+        const userAvatar = document.getElementById('user-avatar');
+        const userName = document.getElementById('user-name');
+        const userEmailDisplay = document.getElementById('user-email-display');
+
+        // --- STATE ---
+        let leadsData = [];
+
+        // --- DUMMY DATA ---
+        const dummyLeads = [
+            { id: 1, name: 'Eleanor Vance', organization: 'Innovate Inc.', status: 'Qualified', email: 'eleanor@innovate.com', mobile: '555-0101', assignedTo: { name: 'Jameson', initials: 'JA' } },
+            { id: 2, name: 'Marcus Thorne', organization: 'Quantum Solutions', status: 'Contacted', email: 'marcus.t@quantum.io', mobile: '555-0102', assignedTo: { name: 'Lila', initials: 'LI' } },
+            { id: 3, name: 'Seraphina Cruz', organization: 'Apex Dynamics', status: 'New', email: 'scruz@apexdynamics.net', mobile: '555-0103', assignedTo: { name: 'Admin', initials: 'AD' } },
+            { id: 4, name: 'Julian Hayes', organization: 'Stellar Corp', status: 'Nurture', email: 'julian.h@stellar.co', mobile: '555-0104', assignedTo: { name: 'Jameson', initials: 'JA' } },
+            { id: 5, name: 'Ava Chen', organization: 'Visionary Tech', status: 'Qualified', email: 'ava.chen@visionary.tech', mobile: '555-0105', assignedTo: { name: 'Lila', initials: 'LI' } },
+            { id: 6, name: 'Leo Rivera', organization: 'Synergy Systems', status: 'New', email: 'leo.r@synergysystems.com', mobile: '555-0106', assignedTo: { name: 'Admin', initials: 'AD' } },
+            { id: 7, name: 'Isla Bennett', organization: 'Momentum LLC', status: 'Contacted', email: 'isla@momentum.co', mobile: '555-0107', assignedTo: { name: 'Jameson', initials: 'JA' } },
+        ];
+
+        // --- API & DATA FUNCTIONS ---
+        const api = {
+            async login(email, password) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password }),
+                    });
+                    if (!response.ok) throw new Error('Login failed');
+                    return await response.json(); // { token: '...', user: {...} }
+                } catch (error) {
+                    console.error('API Login Error:', error);
+                    if (USE_DEMO_MODE) {
+                        console.log('Falling back to demo login.');
+                        return { token: 'demo-token', user: { name: 'Demo User', email: email, initials: 'DU' } };
+                    }
+                    throw error;
+                }
+            },
+            async getLeads(token) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/leads`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    if (!response.ok) throw new Error('Failed to fetch leads');
+                    return await response.json();
+                } catch (error) {
+                    console.error('API Get Leads Error:', error);
+                    if (USE_DEMO_MODE) {
+                        console.log('Falling back to demo leads data.');
+                        return dummyLeads;
+                    }
+                    return [];
+                }
+            }
+        };
+
+        // --- RENDER FUNCTIONS ---
+        function getStatusClass(status) {
+            return `status-${status.toLowerCase().replace(' ', '-')}`;
+        }
+
+        function renderLeads(leads) {
+            leadsTableBody.innerHTML = '';
+            if (!leads || leads.length === 0) {
+                leadsTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 40px;">No leads found.</td></tr>`;
+                return;
+            }
+
+            leads.forEach(lead => {
+                const row = document.createElement('tr');
+                row.dataset.leadId = lead.id;
+                row.innerHTML = `
+                    <td><div class="lead-name">${lead.name}</div></td>
+                    <td>${lead.organization}</td>
+                    <td>
+                        <div class="status-indicator">
+                            <span class="status-dot ${getStatusClass(lead.status)}"></span>
+                            <span>${lead.status}</span>
+                        </div>
+                    </td>
+                    <td>${lead.email}</td>
+                    <td>${lead.mobile}</td>
+                    <td class="table-avatar">
+                        <div class="user-avatar" title="${lead.assignedTo.name}">${lead.assignedTo.initials}</div>
+                    </td>
+                `;
+                leadsTableBody.appendChild(row);
+            });
+        }
+
+        function populateDrawer(lead) {
+            document.getElementById('drawer-title').textContent = lead.name;
+            document.getElementById('drawer-name').textContent = lead.name;
+            document.getElementById('drawer-organization').textContent = lead.organization;
+            document.getElementById('drawer-email').textContent = lead.email;
+            document.getElementById('drawer-mobile').textContent = lead.mobile;
+            document.getElementById('drawer-status').textContent = lead.status;
+            document.getElementById('drawer-assigned').textContent = lead.assignedTo.name;
+        }
+
+        // --- EVENT HANDLERS ---
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            loginError.style.display = 'none';
+
+            try {
+                const data = await api.login(email, password);
+                localStorage.setItem('authToken', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+
+                loginOverlay.classList.add('hidden');
+                initializeApp();
+            } catch (error) {
+                loginError.style.display = 'block';
+            }
+        }
+
+        function handleRowClick(e) {
+            const row = e.target.closest('tr');
+            if (!row || !row.dataset.leadId) return;
+
+            const leadId = parseInt(row.dataset.leadId, 10);
+            const lead = leadsData.find(l => l.id === leadId);
+
+            if (lead) {
+                populateDrawer(lead);
+                detailDrawer.classList.add('open');
+            }
+        }
+
+        function handleCloseDrawer() {
+            detailDrawer.classList.remove('open');
+        }
+
+        function handleTabClick(e) {
+            if (!e.target.classList.contains('tab-btn')) return;
+
+            // Handle button active state
+            const tabContainer = e.target.closest('.drawer-tabs');
+            tabContainer.querySelector('.active').classList.remove('active');
+e.target.classList.add('active');
+
+            // Handle content active state
+            const contentContainer = e.target.closest('.drawer-section');
+            contentContainer.querySelector('.tab-content.active').classList.remove('active');
+            const tabId = e.target.dataset.tab;
+            contentContainer.querySelector(`#tab-${tabId}`).classList.add('active');
+        }
+
+        // --- INITIALIZATION ---
+        async function initializeApp() {
+            const token = localStorage.getItem('authToken');
+            const user = JSON.parse(localStorage.getItem('user'));
+
+            if (!token || !user) {
+                loginOverlay.classList.remove('hidden');
+                return;
+            }
+
+            // Setup user info in sidebar
+            userName.textContent = user.name;
+            userEmailDisplay.textContent = user.email;
+            userAvatar.textContent = user.initials || user.name.substring(0, 2).toUpperCase();
+
+            // Fetch and render leads
+            leadsData = await api.getLeads(token);
+            renderLeads(leadsData);
+        }
+
+        // --- ATTACH EVENT LISTENERS ---
+        loginForm.addEventListener('submit', handleLogin);
+        leadsTableBody.addEventListener('click', handleRowClick);
+        closeDrawerBtn.addEventListener('click', handleCloseDrawer);
+        detailDrawer.addEventListener('click', handleTabClick);
+
+        // --- START ---
+        initializeApp();
+    });
+    </script>
+</body>
+</html>
