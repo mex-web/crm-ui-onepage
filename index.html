@@ -140,6 +140,22 @@
             outline: none;
         }
 
+        .filter-bar {
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            background-color: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .filter-select {
+            flex: 1;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+        }
+
         .lead-list {
             flex-grow: 1;
             overflow-y: auto;
@@ -329,6 +345,68 @@
             opacity: 0.9;
         }
 
+        .theme-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+        }
+        .switch input { display: none; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 20px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --bg-primary: #111827;
+            --bg-sidebar: #1f2937;
+            --border-color: #374151;
+            --hover-bg: #374151;
+            --purple-light-bg: #3730a3;
+        }
+        body.dark-mode .right-pane {
+             background-color: #0d1418;
+        }
+        body.dark-mode .date-separator {
+            background-color: #2a2f32;
+        }
+        body.dark-mode .chat-message.outgoing {
+            background-color: #056162;
+        }
+
+
         /* --- Chat View --- */
         .chat-view {
             flex-grow: 1;
@@ -389,6 +467,39 @@
             float: right;
             margin-top: 4px;
             margin-left: 8px;
+        }
+
+        .chat-message-actions {
+            position: absolute;
+            top: 4px;
+            right: 8px;
+            display: none;
+            gap: 4px;
+            background-color: var(--bg-primary);
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 2px;
+        }
+
+        .chat-message:hover .chat-message-actions {
+            display: flex;
+        }
+
+        .chat-message .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 4px;
+        }
+        .chat-message .action-btn:hover {
+            color: var(--text-primary);
+            background-color: var(--hover-bg);
+            border-radius: 4px;
+        }
+        .chat-message .action-btn svg {
+            width: 16px;
+            height: 16px;
         }
 
         /* --- Login Overlay --- */
@@ -485,6 +596,12 @@
                     <div class="user-avatar" id="user-avatar"></div>
                 </div>
                 <div class="header-actions">
+                     <button class="icon-btn" id="settings-btn" title="Settings">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.438.995a6.427 6.427 0 010 .255c0 .382.145.755.438.995l1.003.827c.48.398.668 1.05.26 1.431l-1.296 2.247a1.125 1.125 0 01-1.37.49l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.063-.374-.313-.686-.645-.87a6.52 6.52 0 01-.22-.127c-.324-.196-.72-.257-1.075-.124l-1.217.456a1.125 1.125 0 01-1.37-.49l-1.296-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.437-.995a6.427 6.427 0 010-.255c0-.382-.145-.755-.438-.995l-1.004-.827a1.125 1.125 0 01-.26-1.431l1.296-2.247a1.125 1.125 0 011.37-.49l1.217.456c.355.133.75.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    </button>
+                     <button class="icon-btn" id="logout-btn" title="Logout">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
+                    </button>
                     <button class="icon-btn" id="new-lead-btn" title="New Lead">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     </button>
@@ -493,8 +610,23 @@
             <div class="search-bar">
                 <div class="search-wrapper">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
-                    <input type="text" class="search-input" placeholder="Search or start new chat">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search or start new chat">
                 </div>
+            </div>
+            <div class="filter-bar">
+                <select id="status-filter" class="filter-select">
+                    <option value="all">All Statuses</option>
+                    <option value="New">New</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="Qualified">Qualified</option>
+                    <option value="Nurture">Nurture</option>
+                </select>
+                <select id="tag-filter" class="filter-select">
+                    <option value="all">All Tags</option>
+                    <option value="Hot">Hot</option>
+                    <option value="Warm">Warm</option>
+                    <option value="Cold">Cold</option>
+                </select>
             </div>
             <div class="lead-list" id="lead-list">
                 <!-- Lead list items will be injected here by JS -->
@@ -508,6 +640,61 @@
             </div>
             <!-- Selected lead details will be injected here by JS -->
         </section>
+    </div>
+
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">Settings</h3>
+                <button id="close-settings-modal-btn" class="icon-btn">&times;</button>
+            </div>
+            <div class="modal-form">
+                <div class="form-group">
+                    <label>Theme</label>
+                    <div class="theme-switch">
+                        <span>Light</span>
+                        <label class="switch">
+                            <input type="checkbox" id="theme-toggle">
+                            <span class="slider"></span>
+                        </label>
+                        <span>Dark</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="change-username">Change Username</label>
+                    <input type="text" id="change-username" placeholder="New username">
+                </div>
+                 <div class="form-group">
+                    <label for="change-password">Change Password</label>
+                    <input type="password" id="change-password" placeholder="New password">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cancel-settings-modal-btn" class="btn btn-secondary">Cancel</button>
+                <button type="button" id="save-settings-btn" class="btn btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="activity-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="activity-modal-title" class="modal-title">Edit Activity</h3>
+                <button id="close-activity-modal-btn" class="icon-btn">&times;</button>
+            </div>
+            <form id="activity-form" class="modal-form">
+                <input type="hidden" id="activity-id">
+                <input type="hidden" id="activity-type">
+                <div class="form-group">
+                    <label for="activity-content">Details</label>
+                    <input type="text" id="activity-content-input" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancel-activity-modal-btn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <div id="lead-modal" class="modal-overlay hidden">
@@ -555,6 +742,17 @@
         const closeModalBtn = document.getElementById('close-modal-btn');
         const cancelModalBtn = document.getElementById('cancel-modal-btn');
         const modalTitle = document.getElementById('modal-title');
+        const activityModal = document.getElementById('activity-modal');
+        const activityForm = document.getElementById('activity-form');
+        const closeActivityModalBtn = document.getElementById('close-activity-modal-btn');
+        const cancelActivityModalBtn = document.getElementById('cancel-activity-modal-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const settingsBtn = document.getElementById('settings-btn');
+        const settingsModal = document.getElementById('settings-modal');
+        const closeSettingsModalBtn = document.getElementById('close-settings-modal-btn');
+        const cancelSettingsModalBtn = document.getElementById('cancel-settings-modal-btn');
+        const saveSettingsBtn = document.getElementById('save-settings-btn');
+        const themeToggle = document.getElementById('theme-toggle');
 
         // --- STATE ---
         let leadsData = [];
@@ -562,11 +760,11 @@
 
         // --- DUMMY DATA ---
         const dummyLeads = [
-            { id: 1, name: 'Eleanor Vance', organization: 'Innovate Inc.', status: 'Qualified', email: 'eleanor@innovate.com', mobile: '555-0101', assignedTo: { name: 'Jameson', initials: 'JA' } },
-            { id: 2, name: 'Marcus Thorne', organization: 'Quantum Solutions', status: 'Contacted', email: 'marcus.t@quantum.io', mobile: '555-0102', assignedTo: { name: 'Lila', initials: 'LI' } },
-            { id: 3, name: 'Seraphina Cruz', organization: 'Apex Dynamics', status: 'New', email: 'scruz@apexdynamics.net', mobile: '555-0103', assignedTo: { name: 'Admin', initials: 'AD' } },
-            { id: 4, name: 'Julian Hayes', organization: 'Stellar Corp', status: 'Nurture', email: 'julian.h@stellar.co', mobile: '555-0104', assignedTo: { name: 'Jameson', initials: 'JA' } },
-            { id: 5, name: 'Ava Chen', organization: 'Visionary Tech', status: 'Qualified', email: 'ava.chen@visionary.tech', mobile: '555-0105', assignedTo: { name: 'Lila', initials: 'LI' } },
+            { id: 1, name: 'Eleanor Vance', organization: 'Innovate Inc.', status: 'Qualified', email: 'eleanor@innovate.com', mobile: '555-0101', assignedTo: { name: 'Jameson', initials: 'JA' }, tags: ['Hot', 'High-Priority'] },
+            { id: 2, name: 'Marcus Thorne', organization: 'Quantum Solutions', status: 'Contacted', email: 'marcus.t@quantum.io', mobile: '555-0102', assignedTo: { name: 'Lila', initials: 'LI' }, tags: ['Warm'] },
+            { id: 3, name: 'Seraphina Cruz', organization: 'Apex Dynamics', status: 'New', email: 'scruz@apexdynamics.net', mobile: '555-0103', assignedTo: { name: 'Admin', initials: 'AD' }, tags: ['Cold'] },
+            { id: 4, name: 'Julian Hayes', organization: 'Stellar Corp', status: 'Nurture', email: 'julian.h@stellar.co', mobile: '555-0104', assignedTo: { name: 'Jameson', initials: 'JA' }, tags: [] },
+            { id: 5, name: 'Ava Chen', organization: 'Visionary Tech', status: 'Qualified', email: 'ava.chen@visionary.tech', mobile: '555-0105', assignedTo: { name: 'Lila', initials: 'LI' }, tags: ['Hot'] },
         ];
 
         const dummyActivities = {
@@ -655,18 +853,48 @@
                 const response = await fetch(`${API_BASE_URL}/leads/${leadId}`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
                 if (!response.ok) throw new Error('Failed to update lead');
                 return await response.json();
+            },
+            async deleteActivity(token, activityId, type) {
+                if(USE_DEMO_MODE) {
+                    dummyActivities[type + 's'] = dummyActivities[type + 's'].filter(a => a.id !== activityId);
+                    return { success: true };
+                }
+                const response = await fetch(`${API_BASE_URL}/${type}s/${activityId}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
+                if (!response.ok) throw new Error('Failed to delete activity');
+                return await response.json();
+            },
+            async updateActivity(token, activityId, type, data) {
+                if (USE_DEMO_MODE) {
+                    const activityIndex = dummyActivities[type + 's'].findIndex(a => a.id === activityId);
+                    if (activityIndex === -1) throw new Error('Activity not found');
+                    const key = type === 'note' ? 'content' : (type === 'call' ? 'summary' : 'title');
+                    dummyActivities[type + 's'][activityIndex][key] = data.content;
+                    return dummyActivities[type + 's'][activityIndex];
+                }
+                const response = await fetch(`${API_BASE_URL}/${type}s/${activityId}`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+                if (!response.ok) throw new Error('Failed to update activity');
+                return await response.json();
+            },
+            async updateSettings(token, settings) {
+                 if (USE_DEMO_MODE) {
+                    console.log("Saving settings (demo):", settings);
+                    return { success: true, settings };
+                }
+                const response = await fetch(`${API_BASE_URL}/settings`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(settings) });
+                if (!response.ok) throw new Error('Failed to save settings');
+                return await response.json();
             }
         };
 
         // --- RENDER FUNCTIONS ---
-        function renderLeadList(leads) {
+        function renderLeadList(leadsToRender) {
             leadList.innerHTML = '';
-            if (!leads || leads.length === 0) {
-                leadList.innerHTML = `<div class="empty-state">No leads found.</div>`;
+            if (!leadsToRender || leadsToRender.length === 0) {
+                leadList.innerHTML = `<div class="empty-state">No leads match the criteria.</div>`;
                 return;
             }
 
-            leads.forEach(lead => {
+            leadsToRender.forEach(lead => {
                 const item = document.createElement('div');
                 item.className = 'lead-list-item';
                 item.dataset.leadId = lead.id;
@@ -745,6 +973,8 @@
 
                 const messageEl = document.createElement('div');
                 messageEl.className = 'chat-message';
+                messageEl.dataset.activityId = activity.id;
+                messageEl.dataset.activityType = activity.type;
 
                 let icon = '';
                 let headerText = '';
@@ -772,6 +1002,14 @@
                 const time = new Date(activity.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
                 messageEl.innerHTML = `
+                    <div class="chat-message-actions">
+                        <button class="action-btn edit-activity-btn" title="Edit">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" /><path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" /></svg>
+                        </button>
+                        <button class="action-btn delete-activity-btn" title="Delete">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </div>
                     <div class="message-header" style="color: var(--primary-color);">${icon} ${headerText}</div>
                     <div class="message-content">${content}</div>
                     <div class="message-time">${time}</div>
@@ -848,20 +1086,17 @@
 
             try {
                 if (leadId) {
-                    // Update existing lead
                     const updatedLead = await api.updateLead(token, parseInt(leadId), leadData);
                     const index = leadsData.findIndex(l => l.id === updatedLead.id);
                     if (index !== -1) leadsData[index] = updatedLead;
                     activeLead = updatedLead;
                 } else {
-                    // Create new lead
                     const newLead = await api.createLead(token, leadData);
-                    leadsData.unshift(newLead); // Add to the top
+                    leadsData.unshift(newLead);
                     activeLead = newLead;
                 }
                 renderLeadList(leadsData);
                 if (activeLead) {
-                     // Highlight the new/updated lead
                     const activeItem = leadList.querySelector(`[data-lead-id='${activeLead.id}']`);
                     if(activeItem) activeItem.classList.add('active');
                     renderLeadDetails(activeLead);
@@ -873,8 +1108,127 @@
             }
         }
 
+        function showActivityModal(activity, type) {
+            activityForm.reset();
+            document.getElementById('activity-id').value = activity.id;
+            document.getElementById('activity-type').value = type;
+            const key = type === 'note' ? 'content' : (type === 'call' ? 'summary' : 'title');
+            document.getElementById('activity-content-input').value = activity[key];
+            activityModal.classList.remove('hidden');
+        }
+
+        function hideActivityModal() {
+            activityModal.classList.add('hidden');
+        }
+
+        async function handleActivityFormSubmit(e) {
+            e.preventDefault();
+            const activityId = parseInt(document.getElementById('activity-id').value);
+            const type = document.getElementById('activity-type').value;
+            const content = document.getElementById('activity-content-input').value;
+            const token = localStorage.getItem('authToken');
+
+            try {
+                await api.updateActivity(token, activityId, type, { content });
+                hideActivityModal();
+                renderLeadDetails(activeLead); // Re-render details to show update
+            } catch (error) {
+                console.error('Failed to update activity:', error);
+                alert('Failed to update activity. Please try again.');
+            }
+        }
+
+        async function handleActivityDelete(activityId, type) {
+            if (!confirm('Are you sure you want to delete this activity?')) return;
+
+            const token = localStorage.getItem('authToken');
+            try {
+                await api.deleteActivity(token, activityId, type);
+                renderLeadDetails(activeLead); // Re-render details to show update
+            } catch (error) {
+                console.error('Failed to delete activity:', error);
+                alert('Failed to delete activity. Please try again.');
+            }
+        }
+
+        function handleChatViewClick(e) {
+            const editBtn = e.target.closest('.edit-activity-btn');
+            const deleteBtn = e.target.closest('.delete-activity-btn');
+
+            if (!editBtn && !deleteBtn) return;
+
+            const messageEl = e.target.closest('.chat-message');
+            const activityId = parseInt(messageEl.dataset.activityId);
+            const activityType = messageEl.dataset.activityType;
+
+            const key = activityType + 's';
+            const activity = dummyActivities[key].find(a => a.id === activityId);
+
+            if (editBtn) {
+                showActivityModal(activity, activityType);
+            } else if (deleteBtn) {
+                handleActivityDelete(activityId, activityType);
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('user');
+            localStorage.removeItem('theme');
+            window.location.reload();
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.checked = true;
+            } else {
+                document.body.classList.remove('dark-mode');
+                themeToggle.checked = false;
+            }
+        }
+
+        function handleThemeToggle() {
+            const theme = themeToggle.checked ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+            applyTheme(theme);
+        }
+
+        function showSettingsModal() {
+            settingsModal.classList.remove('hidden');
+        }
+
+        function hideSettingsModal() {
+            settingsModal.classList.add('hidden');
+        }
+
+        async function handleSaveSettings() {
+            const newUsername = document.getElementById('change-username').value;
+            const newPassword = document.getElementById('change-password').value;
+            const settings = {};
+            if(newUsername) settings.username = newUsername;
+            if(newPassword) settings.password = newPassword;
+
+            if(Object.keys(settings).length > 0) {
+                 const token = localStorage.getItem('authToken');
+                 try {
+                    await api.updateSettings(token, settings);
+                    alert("Settings saved successfully!");
+                    // In a real app, you might want to update the user object in localStorage
+                 } catch(error) {
+                    console.error("Failed to save settings", error);
+                    alert("Failed to save settings.");
+                 }
+            }
+            hideSettingsModal();
+        }
+
         // --- INITIALIZATION ---
         async function initializeApp() {
+            // Apply theme on initial load
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            applyTheme(savedTheme);
+
             const token = localStorage.getItem('authToken');
             const user = JSON.parse(localStorage.getItem('user'));
 
@@ -886,7 +1240,29 @@
             userAvatar.textContent = user.initials || user.name.substring(0, 2).toUpperCase();
 
             leadsData = await api.getLeads(token);
-            renderLeadList(leadsData);
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const status = document.getElementById('status-filter').value;
+            const tag = document.getElementById('tag-filter').value;
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+
+            let filteredLeads = leadsData;
+
+            if (status !== 'all') {
+                filteredLeads = filteredLeads.filter(lead => lead.status === status);
+            }
+            if (tag !== 'all') {
+                filteredLeads = filteredLeads.filter(lead => lead.tags.includes(tag));
+            }
+            if (searchTerm) {
+                filteredLeads = filteredLeads.filter(lead =>
+                    lead.name.toLowerCase().includes(searchTerm) ||
+                    lead.organization.toLowerCase().includes(searchTerm)
+                );
+            }
+            renderLeadList(filteredLeads);
         }
 
         // --- ATTACH EVENT LISTENERS ---
@@ -896,6 +1272,19 @@
         closeModalBtn.addEventListener('click', hideLeadModal);
         cancelModalBtn.addEventListener('click', hideLeadModal);
         leadForm.addEventListener('submit', handleLeadFormSubmit);
+        closeActivityModalBtn.addEventListener('click', hideActivityModal);
+        cancelActivityModalBtn.addEventListener('click', hideActivityModal);
+        activityForm.addEventListener('submit', handleActivityFormSubmit);
+        rightPane.addEventListener('click', handleChatViewClick);
+        logoutBtn.addEventListener('click', handleLogout);
+        settingsBtn.addEventListener('click', showSettingsModal);
+        closeSettingsModalBtn.addEventListener('click', hideSettingsModal);
+        cancelSettingsModalBtn.addEventListener('click', hideSettingsModal);
+        saveSettingsBtn.addEventListener('click', handleSaveSettings);
+        themeToggle.addEventListener('change', handleThemeToggle);
+        document.getElementById('status-filter').addEventListener('change', applyFilters);
+        document.getElementById('tag-filter').addEventListener('change', applyFilters);
+        document.getElementById('search-input').addEventListener('input', applyFilters);
 
         // --- START ---
         initializeApp();
